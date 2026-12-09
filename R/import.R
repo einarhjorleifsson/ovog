@@ -79,9 +79,12 @@ hv_import_stodtoflur <- function(zipfile) {
   hv_import_zipfile(zipfile)
 }
 
+
 #' Reads hafvog's cruise data
 #'
-#' Can read in multiple files. Name of source file is stored in variable ".id"
+#' Can read in multiple files. Name of source file is stored in variable ".id".
+#' A zip that holds hafvog's station zips (e.g. a zipped cruise folder) is
+#' unpacked first, see [hv_expand_zipfiles()].
 #'
 #' @param zipfiles File names, including path
 #' @param collapse_station boolean (default TRUE), returns station, towstation  environment as a single table
@@ -91,8 +94,9 @@ hv_import_stodtoflur <- function(zipfile) {
 
 hv_import <- function(zipfiles, collapse_station = TRUE) {
 
+  zipfiles <- hv_expand_zipfiles(zipfiles)
   res <- purrr::map(zipfiles, hv_import_zipfile)
-  names(res) <- basename(zipfiles)
+  names(res) <- make.unique(basename(zipfiles))
   res <-
     list(leidangrar = purrr::map(res, "leidangrar") |> dplyr::bind_rows(.id = ".file"),
          stodvar = purrr::map(res, "stodvar") |> dplyr::bind_rows(.id = ".file"),

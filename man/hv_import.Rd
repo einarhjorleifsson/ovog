@@ -15,5 +15,7 @@ hv_import(zipfiles, collapse_station = TRUE)
 a list
 }
 \description{
-Can read in multiple files. Name of source file is stored in variable ".id"
+Can read in multiple files. Name of source file is stored in variable ".id".
+A zip that holds hafvog's station zips (e.g. a zipped cruise folder) is
+unpacked first, see \code{\link[=hv_expand_zipfiles]{hv_expand_zipfiles()}}.
 }
